@@ -25,6 +25,14 @@
 
 本项目名称为 `scansci-harness`；桌面产品沿用 ScanSci 品牌，Pi 作为模型执行驱动。
 
+**A desktop research assistant for literature reviews.** Search for papers, retrieve available full text and check cited passages against highlighted source text in a local library. The Windows app uses Pi to coordinate models, tools and skills.
+
+> 对比这三篇论文对“干旱”的定义。为每种定义附上原文和出处，指出不能直接合并的指标。
+
+> Compare how these three studies define drought. Quote the relevant passage from each paper, cite its source and explain which measures cannot be pooled.
+
+[界面 / Screenshots](#界面预览) · [启动 / Quick start](#快速开始)
+
 ## 核心能力
 
 ### 文献发现与获取
