@@ -4,6 +4,8 @@
 
 <h1 align="center">ScanSci Harness</h1>
 
+**简体中文** · [English](./README.en.md)
+
 <p align="center">
   <img alt="Windows desktop" src="https://img.shields.io/badge/Windows-desktop-087f70?style=flat-square">
   <img alt="Powered by Pi" src="https://img.shields.io/badge/Agent-Pi-078ba9?style=flat-square">
@@ -23,15 +25,43 @@
   <a href="https://github.com/Rimagination/scansci-harness/releases">下载</a>
 </p>
 
-本项目名称为 `scansci-harness`；桌面产品沿用 ScanSci 品牌，Pi 作为模型执行驱动。
+## 界面预览
 
-**A desktop research assistant for literature reviews.** Search for papers, retrieve available full text and check cited passages against highlighted source text in a local library. The Windows app uses Pi to coordinate models, tools and skills.
+<img src="assets/scansci-pi-home.png" alt="ScanSci Harness 首页与科研工作入口" width="100%">
 
-> 对比这三篇论文对“干旱”的定义。为每种定义附上原文和出处，指出不能直接合并的指标。
+从研究任务进入本地知识库。核对一个结论时，先找对应的原文片段，再决定是否引用。
 
-> Compare how these three studies define drought. Quote the relevant passage from each paper, cite its source and explain which measures cannot be pooled.
+## 快速开始
 
-[界面 / Screenshots](#界面预览) · [启动 / Quick start](#快速开始)
+### Windows 安装包
+
+从 [GitHub Releases](https://github.com/Rimagination/scansci-harness/releases) 下载测试版安装包。安装前请核对发布页的 SHA-256；当前测试版可能显示"未知发布者"或 SmartScreen 提示。
+
+默认公开桌面包是 `core`，包含对话、知识库、文档、PPT、Skill 和 MCP。本地 AI 运行组件与模型权重按需单独安装。使用在线模型、MinerU 云端解析或外部同步前，先确认材料允许交给对应服务处理。
+
+### 先核对一篇论文
+
+导入一份可用的文字版 PDF，配置可用的模型服务。等文档完成解析和索引，再发送下面的要求。
+
+```text
+只查这篇论文。找出作者描述研究对象和样本量的原句，附上原文位置。文中没写清楚的地方请标为未知。
+```
+
+从答案返回高亮原文，核对数字、单位和限定条件。扫描件如无法定位文字，先检查 OCR 和解析结果。
+
+## 使用案例
+
+### 比较三篇研究
+
+```text
+对比这三篇论文对“干旱”的定义。为每种定义附上原文和出处，指出不能直接合并的指标。
+```
+
+### 准备组会
+
+```text
+从我选中的文献整理组会提纲。每个关键结论附一处证据，单列争议和缺少证据的地方。我核对后再做 PPTX。
+```
 
 ## 核心能力
 
@@ -46,7 +76,7 @@
 - **句子级证据搜索**：在本地论文库中以句子粒度检索，每条答案绑定原文、引用和定位信息。
 - **语义 + 关键词双路召回**：sqlite-vec 向量嵌入与词法检索并行，自动融合排序。支持本机运行 BGE-M3、GTE 等嵌入模型。
 - **GPU/CUDA 智能检测**：模型市场标注 GPU 需求（CPU / 推荐 / 必需），设置页显示 CUDA 状态和安装引导。
-- **文献综述生成**：多章节证据综述，逐句验证出处，自动补充遗漏来源，确保每一条引用都有原文支撑。
+- **文献综述生成**：多章节证据综述，逐句验证出处，自动补充遗漏来源，便于逐条回查原文。
 
 ### PDF 与文档解析
 
@@ -71,17 +101,9 @@
 
 - Agent 默认只能使用白名单科研工具，Shell 和文件修改工具默认关闭。
 - API 密钥默认保存在系统凭据管理器（Windows Credential Manager），不写入配置文件或日志；也可按 provider 使用对应环境变量，环境变量按请求优先于 keyring，设置页不会覆盖它。
-- 任务支持暂停、续接、自动纠错和 checkpoint，中途失败不丢失进度。
+- 任务支持暂停、续接、自动纠错和 checkpoint，便于从已有进度恢复。
 
-## 界面预览
-
-<img src="assets/scansci-pi-home.png" alt="ScanSci Harness 首页与科研工作入口" width="100%">
-
-## 快速开始
-
-### Windows 安装包
-
-从 [GitHub Releases](https://github.com/Rimagination/scansci-harness/releases) 下载测试版安装包。安装前请核对发布页的 SHA-256；当前测试版可能显示"未知发布者"或 SmartScreen 提示。
+## 更新与本地运行
 
 桌面版更新支持 blockmap 差分下载：有可用的上一版缓存且下载服务支持 HTTP `Range` 时，只下载变化区块；否则自动回退到经过 SHA-256 校验的完整 ZIP。主程序更新不会重新下载独立的 `local-transformers` 运行组件。
 
@@ -117,6 +139,8 @@ python -m pip install -e ".[desktop,local-gpu,rerank,enhanced-document]"
 
 ## 构建 Windows 安装包
 
+以下 `full` 示例仅供内部支持或离线交付。公开发行默认使用 `core`，请先阅读[桌面包与可选组件](docs/desktop-packaging.zh.md)。
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/build_desktop.ps1 `
   -Mode onedir -PackageProfile full -Name ScanSci
@@ -126,15 +150,15 @@ powershell -ExecutionPolicy Bypass -File scripts/build_desktop.ps1 `
 
 ## 开发
 
-```powershell
-$env:PYTHONPATH = "src"
-python -m pytest -q
-```
-
-运行时诊断：
+按 [`AGENTS.md`](AGENTS.md) 先做受影响范围的定向检查。运行时诊断可用下列命令。
 
 ```powershell
 scansci doctor capabilities --root . --json
+```
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m pytest -q  # 全量测试，仅在当前任务明确授权后运行
 ```
 
 ## 技术架构
