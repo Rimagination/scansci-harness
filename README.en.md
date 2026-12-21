@@ -2,6 +2,8 @@
   <img src="assets/scansci-harness-mark.svg" alt="ScanSci Harness logo" width="88" height="88">
 </p>
 
+<div align="center">
+
 <h1 align="center">ScanSci Harness</h1>
 
 [简体中文](./README.md) · **English**
@@ -15,6 +17,8 @@
 **Check a literature review against the original papers.** ScanSci Harness is a Windows research workspace. Find papers, retrieve authorized full text, search a local library at sentence level and inspect cited passages in context. Pi coordinates tools, models and skills for research tasks.
 
 [Screenshot](#workspace-preview) · [Quick start](#quick-start) · [Capabilities](#capabilities) · [Downloads](https://github.com/Rimagination/scansci-harness/releases)
+
+</div>
 
 ## Workspace preview
 

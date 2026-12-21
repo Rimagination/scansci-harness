@@ -2,6 +2,8 @@
   <img src="assets/scansci-harness-mark.svg" alt="ScanSci Harness 标识" width="88" height="88">
 </p>
 
+<div align="center">
+
 <h1 align="center">ScanSci Harness</h1>
 
 **简体中文** · [English](./README.en.md)
@@ -24,6 +26,8 @@
   <a href="https://github.com/Rimagination/scansci-harness#user-content-快速开始">快速开始</a> ·
   <a href="https://github.com/Rimagination/scansci-harness/releases">下载</a>
 </p>
+
+</div>
 
 ## 界面预览
 
