@@ -170,3 +170,22 @@ python -m pytest -q  # 全量测试，仅在当前任务明确授权后运行
 - **托管运行时**：Node.js 和 Tectonic 作为组件化管理，无需用户手动安装。
 
 更多文档见 `docs/` 目录：先读根目录 [`AGENTS.md`](AGENTS.md) 和[多 Agent 启动规范](docs/agent-startup.zh.md)，再按需阅读架构设计、证据 RAG 方案、研究 Agent 架构、PaperQA2 对比和错误账本。
+
+## 作者名片
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp"><img src="https://raw.githubusercontent.com/Rimagination/easygee/main/assets/readme/author-card.webp" width="800" alt="川柏同学的名片，含 GitHub 账号 Rimagination 和微信二维码。点击查看原图。"></a>
+</p>
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=Rimagination%2Fscansci-harness&amp;type=date&amp;legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Rimagination%2Fscansci-harness&amp;type=date&amp;legend=top-left&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Rimagination%2Fscansci-harness&amp;type=date&amp;legend=top-left&amp;theme=light" width="720" alt="GitHub Star 变化曲线 · Rimagination/scansci-harness">
+    </picture>
+  </a>
+</p>
+
+[查看交互版 Star History](https://www.star-history.com/?repos=Rimagination%2Fscansci-harness&type=date&legend=top-left)
